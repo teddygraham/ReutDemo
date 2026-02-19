@@ -52,11 +52,11 @@ Destructive buttons are reserved for actions with serious, irreversible conseque
 
 ## Sizes
 
-| Size   | Use Case                                      |
-|--------|-----------------------------------------------|
-| Small  | Compact UIs, tables, inline actions            |
-| Medium | Default size for most contexts (forms, cards)  |
-| Large  | High-prominence placements, hero sections      |
+| Size   | Padding (v / h) | Font Size | Gap  | Use Case                                      |
+|--------|-----------------|-----------|------|-----------------------------------------------|
+| Small  | 6 px / 12 px    | 13 px     | 6 px | Compact UIs, tables, inline actions            |
+| Medium | 8 px / 16 px    | 14 px     | 8 px | Default size for most contexts (forms, cards)  |
+| Large  | 12 px / 24 px   | 16 px     | 8 px | High-prominence placements, hero sections      |
 
 Choose the size that maintains visual balance with surrounding content. All sizes must meet a minimum touch target of 44 x 44 CSS pixels for accessibility.
 
@@ -64,14 +64,28 @@ Choose the size that maintains visual balance with surrounding content. All size
 
 ## States
 
+Every variant is available in **all five interactive states** across **all three sizes**, producing a full matrix of **75 components** (5 variants x 3 sizes x 5 states).
+
 | State    | Description                                                                                 |
 |----------|---------------------------------------------------------------------------------------------|
 | Default  | Resting state. Clearly communicates that the element is interactive.                        |
 | Hover    | Visual feedback when a pointer enters the button area (cursor change, slight color shift).  |
 | Active   | Momentary feedback on press/click (darker shade or slight scale).                           |
 | Focus    | Visible focus ring for keyboard navigation. Must meet WCAG 2.2 focus-indicator guidelines.  |
-| Disabled | Visually dimmed, non-interactive. Use sparingly — prefer hiding the action or explaining why it is unavailable. |
+| Disabled | Visually dimmed (40% opacity), non-interactive. Use sparingly — prefer hiding the action or explaining why it is unavailable. |
 | Loading  | Replaces the label with a spinner or progress indicator. Prevents duplicate submissions by blocking additional clicks. |
+
+### State Color Matrix
+
+| Variant      | Default Fill    | Hover Fill                  | Active Fill                 | Focus Ring                                       | Disabled     |
+|--------------|-----------------|-----------------------------|-----------------------------|--------------------------------------------------|--------------|
+| Primary      | `#0076CE`       | `#00447C`                   | `#003560`                   | 3 px `#0076CE` @ 50% shadow                      | 40% opacity  |
+| Secondary    | transparent     | `rgba(0,118,206,0.08)`      | `rgba(0,118,206,0.16)`      | 3 px `#0076CE` @ 50% shadow                      | 40% opacity  |
+| Tertiary     | `#E8E8E8`       | `#DADADA`                   | `#CCCCCC`                   | 3 px `#0076CE` @ 50% shadow                      | 40% opacity  |
+| Ghost        | transparent     | `rgba(0,118,206,0.08)`      | `rgba(0,118,206,0.16)`      | 3 px `#0076CE` @ 50% shadow                      | 40% opacity  |
+| Destructive  | `#CE1126`       | `#A30D1E`                   | `#7D0A17`                   | 3 px `#0076CE` @ 50% shadow                      | 40% opacity  |
+
+Secondary buttons additionally carry a **1.5 px solid `#0076CE` border** in all states.
 
 ---
 
@@ -113,12 +127,25 @@ Choose the size that maintains visual balance with surrounding content. All size
 
 ## Color Tokens
 
-| Token                | Value      | Usage                          |
-|----------------------|------------|--------------------------------|
-| Dell Blue            | `#0076CE`  | Primary button fill            |
-| Dell Midnight        | `#00447C`  | Primary hover / active         |
-| Dell Red             | `#CE1126`  | Destructive button fill        |
-| Purchase Green       | `#408001`  | Purchase / success actions     |
+| Token                        | Value                      | Usage                                  |
+|------------------------------|----------------------------|----------------------------------------|
+| primary/fill-default         | `#0076CE`                  | Primary button fill                    |
+| primary/fill-hover           | `#00447C`                  | Primary hover                          |
+| primary/fill-active          | `#003560`                  | Primary active / pressed               |
+| primary/text                 | `#FFFFFF`                  | Primary label color                    |
+| secondary/fill-default       | transparent                | Secondary button fill                  |
+| secondary/border             | `#0076CE`                  | Secondary 1.5 px outline               |
+| secondary/text               | `#0076CE`                  | Secondary label color                  |
+| tertiary/fill-default        | `#E8E8E8`                  | Tertiary button fill                   |
+| tertiary/text                | `#1A1A1A`                  | Tertiary label color                   |
+| ghost/fill-default           | transparent                | Ghost button fill                      |
+| ghost/text                   | `#0076CE`                  | Ghost label color                      |
+| destructive/fill-default     | `#CE1126`                  | Destructive button fill                |
+| destructive/fill-hover       | `#A30D1E`                  | Destructive hover                      |
+| destructive/fill-active      | `#7D0A17`                  | Destructive active / pressed           |
+| destructive/text             | `#FFFFFF`                  | Destructive label color                |
+| focus-ring                   | `#0076CE` @ 50% opacity    | Focus ring shadow (all variants)       |
+| disabled/opacity             | `0.4`                      | Disabled state opacity (all variants)  |
 
 In **dark mode**, ensure all button variants maintain a minimum contrast ratio of 4.5:1 for text and 3:1 for non-text UI elements against their background.
 
